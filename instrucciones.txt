@@ -1,0 +1,21 @@
+---------------------------------- DOCKER
+1. Agrega una carpeta
+2. Crear el archivo docker-compose.yml para gestionar en red local
+    tanto servidor como cliente y esten comunicados.
+3. Antes de ejecutar el comando abrir el docker UI y ejecutar en cmd el comando: docker-compose up -d
+    &&&&&&&&&&&&&   En caso de fallar algun contenedor usar docker-compose down y volver a ejecutar el comando anterior &&&&&&&&&&&&&&&&&&&&&
+4. validar que la network funcione con docker network ls
+5. Usar docker para abrir el UI y ingresar las credenciales admin y pass.
+
+6. Si no tenemos UI podemos installar mongodb compass o desde terminal
+    cmd> docker exec -it mongo-server mongosh
+    cmd> show dbs
+    cmd> use base_de_datos
+
+
+
+
+----------------------------------- WEB API
+1. Crear api con ASP.NET Core Empty
+2. installar : Install-Package MongoDB.Driver
+
