@@ -1,16 +1,50 @@
+using Microsoft.IdentityModel.Tokens;
 using MinimalApiMongo.Models;
 using MongoDB.Driver;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+//dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer --version 9.0.2
+
+string key = "ClaveSuperSecretaDeMuchaLongitud";//llave key de inicio
+//Agregar
+builder.Services.AddAuthorization();
+
+//Para retornar el token
+builder.Services.AddAuthentication("Bearer").AddJwtBearer(opt =>
+{
+    var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));
+    var signingCredentials = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256Signature);
+
+    opt.RequireHttpsMetadata = false;
+    opt.TokenValidationParameters = new TokenValidationParameters()
+    {
+        ValidateAudience = false,
+        ValidateIssuer = false,
+        IssuerSigningKey = signingKey,
+    };
+});
+
+//Para validar y generar un token desde net
+//PM> dotnet user-jwts create
+
 var app = builder.Build();
 
-var client = new MongoClient("mongodb://localhost:27018"); //Verificar el puerto de docker
+//Para generar un token agregar
+app.UseAuthentication();
+app.UseAuthorization();
 
+var client = new MongoClient("mongodb://localhost:27017"); //Verificar el puerto de docker
 var database = client.GetDatabase("Mondodb_Curso");
 
 Console.WriteLine("Bases de datos:");
-
 var dbs = client.ListDatabaseNames().ToList();
+
+//Token
+app.MapGet("/Api/TestToken", () => "Hello desde token").RequireAuthorization();
 
 //foreach (var db in dbs)
 //{
@@ -27,6 +61,7 @@ foreach (var col in collections)
 }
 
 var collection = database.GetCollection<Usuarios>("Usuarios");
+var collectionkey = database.GetCollection<JWT_KEYS>("JWT_KEYS");
 
 app.MapGet("/Api/GetUsuarios", async () =>
 {
@@ -104,5 +139,54 @@ app.MapGet("Api/GetUsuario", async (int id) =>
         data = id
     });
 });
+
+app.MapGet("Api/Auth/{User}/{Pass}", async (string user, string pass) =>
+{
+    if (user == "admin" && pass == "admin")
+    {
+        var tokenHandler = new JwtSecurityTokenHandler();
+        var byteKey = Encoding.UTF8.GetBytes(key);
+        var tokenDesc = new SecurityTokenDescriptor
+        {
+            //Clamps
+            Subject = new System.Security.Claims.ClaimsIdentity(new Claim[]
+            {
+                new Claim(ClaimTypes.Name, user)
+            }),
+            Expires = DateTime.UtcNow.AddDays(1),
+            SigningCredentials = new SigningCredentials(
+                new SymmetricSecurityKey(byteKey), 
+                SecurityAlgorithms.HmacSha256Signature
+            )
+        };
+
+        var token = tokenHandler.CreateToken(tokenDesc);
+
+        JWT_KEYS insertKey = new JWT_KEYS()
+        {
+            keys = tokenHandler.WriteToken(token),
+            User = user,
+            Create = DateTime.Now,
+            Expire = tokenDesc.Expires.Value
+        };
+        await collectionkey.InsertOneAsync(insertKey);
+
+        return Results.Ok(new
+        {
+            message = "Usuario encontrado",
+            data = tokenHandler.WriteToken(token)
+        });
+    }
+    else
+    {
+        return Results.BadRequest(new
+        {
+            message = "Usuario no encontrado",
+            data = user
+        });
+    }
+});
+
+app.MapGet("/Api/HolaUsuario", (ClaimsPrincipal user) => $"Hola {user.Identity?.Name}").RequireAuthorization();
 
 app.Run();

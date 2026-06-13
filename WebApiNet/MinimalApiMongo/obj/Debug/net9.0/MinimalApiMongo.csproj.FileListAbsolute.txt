@@ -34,3 +34,12 @@ C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\Mi
 C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\MinimalApiMongo.pdb
 C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\obj\Debug\net9.0\MinimalApiMongo.genruntimeconfig.cache
 C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\obj\Debug\net9.0\ref\MinimalApiMongo.dll
+C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\obj\Debug\net9.0\MinimalApiMongo.sourcelink.json
+C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\julio\Desktop\MongoDocker\WebApiNet\MinimalApiMongo\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll

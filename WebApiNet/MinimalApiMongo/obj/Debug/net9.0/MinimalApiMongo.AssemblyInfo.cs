@@ -11,11 +11,10 @@
 using System;
 using System.Reflection;
 
-[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("f36bf4c3-eac5-48dd-8449-4f7057149f12")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("MinimalApiMongo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c0640acf820cf0529a510c7344d2c7c1e9390652")]
 [assembly: System.Reflection.AssemblyProductAttribute("MinimalApiMongo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MinimalApiMongo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
